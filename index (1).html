@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casio Classwiz Payback Banner</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #2b2824;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 26px 16px;
+    }
+
+    /* ---------- Banner card ---------- */
+    .banner {
+      width: 100%;
+      max-width: 463px;
+      background: radial-gradient(circle at 80% 75%, #2a5db0 0%, #1b4d9c 45%, #153f87 100%);
+      border-radius: 4px;
+      padding: 48px 29px 32px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      height: fit-content;
+    }
+
+    .logo {
+      font-family: "Arial Black", "Segoe UI", Arial, sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-shadow: 0 0 6px #fff, 0 0 18px rgba(255, 255, 255, 0.7);
+    }
+
+    .title-box {
+      margin-top: 28px;
+      padding: 22px 10px;
+      border: 1px dashed rgba(255, 255, 255, 0.75);
+      border-radius: 4px;
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .yellow { color: #fcd22c; }
+
+    .unlock {
+      margin-top: 28px;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    /* ---------- Calculator ---------- */
+    .calc {
+      width: 147px;
+      margin: 30px auto 24px;
+      padding: 12px 12px 14px;
+      background: #1a1d29;
+      border: 2px solid #8d93a8;
+      border-radius: 22px;
+      text-align: left;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+    .calc .brand {
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 7px;
+    }
+    .screen {
+      background: #dbe6da;
+      color: #111;
+      padding: 8px 8px 7px;
+      border-radius: 2px;
+      font-size: 8px;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+    .screen b { display: block; margin-bottom: 1px; }
+
+    .keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px 6px;
+    }
+    .key {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #2b2f3e;
+      color: #c8ccd8;
+      font-size: 6.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .key.grey   { background: #868b9c; color: #20232f; }
+    .key.yellow { background: #fcd22c; color: #5a4600; }
+
+    /* ---------- Bottom ---------- */
+    .reward {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .scan {
+      position: relative;
+      margin-top: 22px;
+      padding: 28px 22px 26px;
+      background: #f5f4e1;
+      color: #1b1b1b;
+      border-radius: 3px;
+    }
+    .scan::before {
+      content: "";
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 18px;
+      height: 18px;
+      background: #f5f4e1;
+    }
+    .scan h2 {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .scan p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #444;
+    }
+    .qr {
+      display: block;
+      width: 150px;
+      height: 150px;
+      margin: 18px auto 0;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid #ddd;
+    }
+    .qr img { width: 100%; height: 100%; display: block; }
+
+    .terms {
+      margin-top: 18px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div class="logo">CASIO</div>
+
+    <div class="title-box">
+      <span class="yellow">Classwiz Payback</span><br />
+      Programme.
+    </div>
+
+    <p class="unlock">
+      Unlock Cashback with every<br />
+      <span class="yellow">Casio fx-991CW Calculator*</span>
+    </p>
+
+    <!-- Calculator (built with CSS) -->
+    <div class="calc">
+      <div class="brand">CASIO<br />fx-991CW</div>
+      <div class="screen">
+        <b>Calculate</b>
+        Equation &nbsp;Complex<br />
+        Statistics &nbsp;Table
+      </div>
+      <div class="keys" id="keys"></div>
+    </div>
+
+    <p class="reward">Get rewarded for choosing smart.</p>
+
+    <div class="scan">
+      <h2>Scan to Claim Your Cashback</h2>
+      <p>Use your phone camera to scan the code below.</p>
+
+      <!-- Replace this placeholder with your real QR code image:
+           <img src="qr.png" alt="QR code"> -->
+      <div class="qr" id="qr"></div>
+    </div>
+
+    <p class="terms">*Terms and conditions apply.</p>
+  </div>
+
+  <script>
+    // Calculator keys: [label, style]
+    const rows = [
+      ["SHIFT:yellow", "OPTN:grey", "VARS:grey", "MENU:grey"],
+      ["x²", "√", "log", "ln"],
+      ["sin", "cos", "tan", "÷"],
+      ["7", "8", "9", "×"],
+      ["4", "5", "6", "−"],
+      ["1", "2", "3", "+"],
+      ["0", ".", "Ans", "EXE:yellow"]
+    ];
+    const keys = document.getElementById("keys");
+    rows.flat().forEach((item) => {
+      const [label, style] = item.split(":");
+      const d = document.createElement("div");
+      d.className = "key" + (style ? " " + style : "");
+      d.textContent = label;
+      keys.appendChild(d);
+    });
+
+    // Placeholder QR-style pattern (replace with a real QR code)
+    const n = 21, size = 150;
+    let seed = 7, cells = "";
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const finder = (x, y) =>
+      [[0,0],[n-7,0],[0,n-7]].some(([fx,fy]) => x>=fx && x<fx+7 && y>=fy && y<fy+7);
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        let on;
+        if (finder(x, y)) {
+          const [fx, fy] = [[0,0],[n-7,0],[0,n-7]].find(([a,b]) => x>=a && x<a+7 && y>=b && y<b+7);
+          const dx = x - fx, dy = y - fy;
+          on = dx === 0 || dx === 6 || dy === 0 || dy === 6 || (dx>=2 && dx<=4 && dy>=2 && dy<=4);
+        } else on = rnd() > 0.5;
+        if (on) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+      }
+    }
+    document.getElementById("qr").innerHTML =
+      `<svg viewBox="0 0 ${n} ${n}" width="100%" height="100%" fill="#111" shape-rendering="crispEdges">${cells}</svg>`;
+  </script>
+</body>
+</html>
